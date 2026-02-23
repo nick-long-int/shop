@@ -8,8 +8,10 @@
 
 <h1>Login</h1>
 <form action="login" method="post">
-    Логин: <input type="text" name="username">
-    Пароль: <input type="password" name="password">
+    Логин:<br>
+    <input type="text" name="username"><br>
+    Пароль:<br>
+    <input type="password" name="password"><br>
     <input type="submit" value="login">
 </form>
 

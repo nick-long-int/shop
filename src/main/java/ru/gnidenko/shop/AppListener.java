@@ -18,6 +18,10 @@ public class AppListener implements ServletContextListener {
     @Override
     public void contextInitialized(ServletContextEvent sce) {
 
+        products.add(new Product(1L, "Apple", "Red Apple", 50.0));
+        products.add(new Product(2L, "Apple", "Green Apple", 55.0));
+        products.add(new Product(3L, "Orange", "Orange", 70.0));
+
         Map<String, String> users = new HashMap<>();
         users.put("user1", "user1");
         users.put("user2", "user2");

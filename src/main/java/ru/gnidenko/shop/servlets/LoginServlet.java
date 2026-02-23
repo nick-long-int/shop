@@ -28,6 +28,11 @@ public class LoginServlet extends HttpServlet {
         if (users.containsKey(username) && users.get(username).equals(password)) {
             HttpSession session = req.getSession();
             session.setAttribute("username", username);
+            if (username.contains("admin")) {
+                session.setAttribute("role", "admin");
+            } else {
+                session.setAttribute("role", "user");
+            }
             resp.sendRedirect("catalog.jsp");
         } else {
             resp.sendRedirect("login.jsp?error=true");

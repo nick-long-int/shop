@@ -1,0 +1,229 @@
+/* Общие настройки */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+    background: #f8fafc;
+    color: #1e293b;
+    line-height: 1.6;
+    padding: 20px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Контейнер для центрирования содержимого */
+body > * {
+    max-width: 1200px;
+    width: 100%;
+}
+
+/* Заголовки */
+h1 {
+    font-size: 2.5rem;
+    font-weight: 600;
+    margin-bottom: 2rem;
+    color: #0f172a;
+    border-bottom: 3px solid #3b82f6;
+    padding-bottom: 0.5rem;
+    display: inline-block;
+}
+
+/* Ссылки */
+a {
+    color: #2563eb;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+a:hover {
+    color: #1d4ed8;
+    text-decoration: underline;
+}
+
+/* Кнопки */
+input[type="submit"], button {
+    background: #3b82f6;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+input[type="submit"]:hover, button:hover {
+    background: #2563eb;
+}
+
+input[type="submit"]:active, button:active {
+    transform: scale(0.98);
+}
+
+/* Поля ввода */
+input[type="text"],
+input[type="password"] {
+    width: 100%;
+    max-width: 400px;
+    padding: 10px 15px;
+    margin: 8px 0 16px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: border 0.2s, box-shadow 0.2s;
+    background: white;
+}
+
+input[type="text"]:focus,
+input[type="password"]:focus {
+    outline: none;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59,130,246,0.2);
+}
+
+/* Формы */
+form {
+    background: white;
+    padding: 2rem;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    margin-top: 1rem;
+    width: fit-content;
+    min-width: 300px;
+}
+
+form br {
+    display: compact;
+}
+
+/* Стили для каталога (список товаров) */
+ul {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+li {
+    background: white;
+    border-radius: 16px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+li:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+}
+
+li a {
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: #0f172a;
+    margin-bottom: 0.5rem;
+}
+
+li a:hover {
+    color: #3b82f6;
+    text-decoration: none;
+}
+
+li form {
+    margin-top: 1rem;
+    padding: 0;
+    background: none;
+    box-shadow: none;
+    width: auto;
+    min-width: auto;
+}
+
+li form input[type="submit"] {
+    padding: 8px 16px;
+    font-size: 0.9rem;
+    background: #10b981;
+}
+
+li form input[type="submit"]:hover {
+    background: #059669;
+}
+
+/* Корзина */
+ul:contains("cart") { /* условно, но лучше задать класс */
+    display: block;
+}
+
+.cart-list li {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 1.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.cart-list li span {
+    font-weight: 600;
+    color: #0f172a;
+}
+
+/* Страница товара */
+.product-detail {
+    background: white;
+    padding: 2rem;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    max-width: 600px;
+    margin-top: 2rem;
+}
+
+.product-detail h1 {
+    border-bottom: none;
+    font-size: 2rem;
+    margin-bottom: 1rem;
+}
+
+.product-detail p {
+    font-size: 1.2rem;
+    margin: 0.5rem 0;
+    color: #334155;
+}
+
+.product-detail p:last-of-type {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #3b82f6;
+}
+
+/* Страница логина и добавления товара */
+form h1 {
+    margin-top: 0;
+}
+
+/* Адаптивность */
+@media (max-width: 600px) {
+    body {
+        padding: 10px;
+    }
+    h1 {
+        font-size: 2rem;
+    }
+    form {
+        padding: 1.5rem;
+        width: 100%;
+    }
+    ul {
+        grid-template-columns: 1fr;
+    }
+}
